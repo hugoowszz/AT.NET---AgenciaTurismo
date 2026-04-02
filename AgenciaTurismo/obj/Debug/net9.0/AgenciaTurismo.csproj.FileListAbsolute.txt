@@ -892,3 +892,4 @@ C:\dev\Github\AT.NET - AgenciaTurismo\AgenciaTurismo\obj\Debug\net9.0\refint\Age
 C:\dev\Github\AT.NET - AgenciaTurismo\AgenciaTurismo\obj\Debug\net9.0\AgenciaTurismo.pdb
 C:\dev\Github\AT.NET - AgenciaTurismo\AgenciaTurismo\obj\Debug\net9.0\AgenciaTurismo.genruntimeconfig.cache
 C:\dev\Github\AT.NET - AgenciaTurismo\AgenciaTurismo\obj\Debug\net9.0\ref\AgenciaTurismo.dll
+C:\dev\Github\AT.NET - AgenciaTurismo\AgenciaTurismo\obj\Debug\net9.0\AgenciaTurismo.sourcelink.json
