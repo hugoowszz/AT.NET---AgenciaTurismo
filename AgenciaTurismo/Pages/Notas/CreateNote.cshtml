@@ -1,0 +1,24 @@
+﻿@page
+@model AgenciaTurismo.Pages.Notas.CreateNote
+
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <form method="post">
+        <label asp-for="NoteContent.Content">Digite o conteudo:</label>
+        <input asp-for="NoteContent.Content"/>
+
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+</body>
+</html>

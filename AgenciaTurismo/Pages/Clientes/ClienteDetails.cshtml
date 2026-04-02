@@ -1,0 +1,46 @@
+﻿@page "{id:int}"
+@using AgenciaTurismo.Models
+@model AgenciaTurismo.Pages.Clientes.ClienteDetails
+
+@{
+    Layout = null;
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <div>
+        <label>Id: </label>
+        <span>@Model.Cliente.Id</span>
+    </div>
+    <div>
+        <label>Nome: </label>
+        <span>@Model.Cliente.Nome</span>
+    </div>
+    <div>
+        <label>Email: </label>
+        <span>@Model.Cliente.Email</span>
+    </div>
+    <div>
+        <label>Reservas: </label>
+        @if (Model.Cliente.Reservas != null && Model.Cliente.Reservas.Any())
+        {
+            <ul>
+                @foreach (var r in Model.Cliente.Reservas)
+                {
+                    <li>@r.PacoteTuristico.Titulo</li>
+                }
+                    
+            </ul>
+        }
+    </div>
+    <a asp-page="Clientes">Voltar</a>
+</div>
+</body>
+</html>

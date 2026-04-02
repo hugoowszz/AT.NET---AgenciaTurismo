@@ -1,0 +1,45 @@
+﻿@page "{id:int}"
+@model AgenciaTurismo.Pages.PacotesTuristicos.PacoteTuristicoDetails
+
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <div>
+        <label>Id: </label>
+        <span>@Model.PacoteTuristico.Id</span>
+    </div>
+    <div>
+        <label>Titulo: </label>
+        <span>@Model.PacoteTuristico.Titulo</span>
+    </div>
+    <div>
+        <label>Destino: </label>
+        <span>
+            @string.Join(", ", @Model.PacoteTuristico.Destinos.Select(d => d.Nome))
+        </span>
+    </div>
+    <div>
+        <label>Data de inicio: </label>
+        <span>@Model.PacoteTuristico.DataInicio</span>
+    </div>
+    <div>
+        <label>Capacidade máxima: </label>
+        <span>@Model.PacoteTuristico.CapacidadeMaxima</span>
+    </div>
+    <div>
+        <label>Preço: </label>
+        <span>@Model.PacoteTuristico.Preco</span>
+    </div>
+    <a asp-page="PacotesTuristicos">Voltar</a>
+</div>
+</body>
+</html>

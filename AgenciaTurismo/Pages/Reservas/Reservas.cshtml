@@ -1,0 +1,25 @@
+﻿@page
+@model AgenciaTurismo.Pages.Reservas.Reservas
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <ul>
+        <li><a asp-page="CreateReserva" class="btn btn-primary">Criar Reserva</a></li>
+        @foreach (var r in Model.TodasReservas)
+        {
+            <li>@r.ClienteId - @r.Cliente.Nome | @r.PacoteTuristicoId - @r.PacoteTuristico.Titulo | @r.DataReserva</li>
+        }
+    </ul>
+</div>
+</body>
+</html>

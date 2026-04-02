@@ -1,0 +1,25 @@
+﻿@page
+@model AgenciaTurismo.Pages.Clientes.Clientes
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <ul>
+        <li><a asp-page="CreateCliente" class="btn btn-primary">Criar Cliente</a></li>
+        @foreach (var c in Model.TodosClientes)
+        {
+            <li>@c.Nome - <a asp-page="/Clientes/ClienteDetails" asp-route-id="@c.Id">Detalhar</a></li>
+        }
+    </ul>
+</div>
+</body>
+</html>

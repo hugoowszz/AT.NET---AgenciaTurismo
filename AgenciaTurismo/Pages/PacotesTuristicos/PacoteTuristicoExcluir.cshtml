@@ -1,0 +1,24 @@
+﻿@page "{id:int}"
+@model AgenciaTurismo.Pages.PacotesTuristicos.PacoteTuristicoExcluir
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <h2>Tem certeza que deseja escluir o Pacote turistico @Model.PacoteTuristico.Titulo?</h2>
+</div>
+<form method="post">
+    <input type="hidden" asp-for="PacoteTuristico.Id"/>
+    <button type="submit">Excluir</button>
+    <a asp-page="PacotesTuristicos">Cancelar</a>
+</form>
+</body>
+</html>

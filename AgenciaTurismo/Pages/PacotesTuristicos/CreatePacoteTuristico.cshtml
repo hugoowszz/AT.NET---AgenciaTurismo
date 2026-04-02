@@ -1,0 +1,45 @@
+﻿@page
+@model AgenciaTurismo.Pages.PacotesTuristicos.CreatePacoteTuristico
+
+@{
+    Layout = null;
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <form method="post">
+        <div>
+            <label asp-for="DestinosSelecionados">Destinos:</label>
+            <select asp-for="DestinosSelecionados" asp-items="Model.ListaDestinos" multiple="multiple">
+                <option value="">Selecione um Destino</option>
+            </select>
+        </div>
+        <div>
+            <label asp-for="PacoteTuristico.CapacidadeMaxima">Capacidade máxima:</label>
+            <input asp-for="PacoteTuristico.CapacidadeMaxima"/>
+        </div>
+        <div>
+            <label asp-for="PacoteTuristico.Titulo">Titulo:</label>
+            <input asp-for="PacoteTuristico.Titulo"/>
+        </div>
+        <div>
+            <label asp-for="PacoteTuristico.Preco">Preço:</label>
+            <input asp-for="PacoteTuristico.Preco"/>
+        </div>
+        <div>
+            <label asp-for="PacoteTuristico.DataInicio">Data Inicio:</label>
+            <input asp-for="PacoteTuristico.DataInicio"/>
+        </div>
+        <button type="submit">Criar Pacote Turistico</button>
+    </form>
+    <a asp-page="PacotesTuristicos">Voltar</a>
+</div>
+</body>
+</html>

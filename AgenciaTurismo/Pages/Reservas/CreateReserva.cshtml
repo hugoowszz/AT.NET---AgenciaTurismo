@@ -1,0 +1,90 @@
+﻿@page
+@model AgenciaTurismo.Pages.Reservas.CreateReserva
+
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<div>
+    <form method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div>
+            <label asp-for="Reserva.ClienteId">Cliente:</label>
+            <select asp-for="Reserva.ClienteId" asp-items="Model.ListaClientes">
+                <option value="">Selecione um Cliente</option>
+            </select>
+        </div>
+        <div>
+            <label asp-for="Reserva.PacoteTuristicoId">Pacote Turistico:</label>
+            <select asp-for="Reserva.PacoteTuristicoId" asp-items="Model.ListaPacotes">
+                <option value="">Selecione um Pacote Turistico</option>
+            </select>
+        </div>
+        <div>
+            <label asp-for="Reserva.QuantidadeParticipantes">Quantidade de Pessoas:</label>
+            <input asp-for="Reserva.QuantidadeParticipantes" type="number" id="quantidade-participantes" />
+        </div>
+        <p id="preco-container"></p>
+        <div id="entrada-section" style="display: none;">
+            <label for="valor-entrada">Valor da Entrada:</label>
+            <input type="number" id="valor-entrada"/>
+            <div id="valor-final-container"></div>
+        </div>
+        
+        
+        <button type="submit">Criar reserva</button>
+    </form>
+    <a asp-page="Reservas">Voltar</a>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+$(document).ready(function() {
+    $('#entrada-section').hide();
+
+    function recalcularValores() {
+        var pacoteId = $('#Reserva_PacoteTuristicoId').val();
+        var quantidade = $('#quantidade-participantes').val();
+        var valorEntrada = $('#valor-entrada').val();
+
+        var valorEntradaFloat = parseFloat(valorEntrada);
+        if (isNaN(valorEntradaFloat)) {
+            valorEntradaFloat = 0;
+        }
+
+        var quantidadeInt = parseInt(quantidade);
+        if (pacoteId && quantidadeInt > 0) {
+            $.ajax({
+                url: '?handler=CalcularTotal',
+                type: 'GET',
+                data: {
+                    pacoteId: pacoteId,
+                    quantidade: quantidadeInt
+                },
+                success: function(response) {
+                    var total = parseFloat(response.total);
+                    var valorRestante = total - valorEntradaFloat;
+                    $('#valor-final-container').html('<b>Valor Restante: R$ ' + valorRestante.toFixed(2) + '</b>');
+                }
+            });
+        } else {
+            $('#valor-total-simulado').text('');
+            $('#valor-final-container').html('');
+        }
+    }
+
+    $('#Reserva_PacoteTuristicoId').on('change', function() {
+        if ($(this).val() != "") {
+            $('#entrada-section').show();
+        } else {
+            $('#entrada-section').hide();
+        }
+        recalcularValores();
+    });
+
+    $('#quantidade-participantes').on('input', recalcularValores);
+    $('#valor-entrada').on('input', recalcularValores);
+});
+</script>
+}

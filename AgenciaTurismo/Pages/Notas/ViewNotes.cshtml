@@ -1,0 +1,37 @@
+﻿@page
+@model AgenciaTurismo.Pages.Notas.ViewNotes
+
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <h1>Lista de notas</h1>
+    <ul>
+        @foreach (var arquivo in Model.ListaArquivos)
+        {
+            <li>
+                <a asp-page="./ViewNotes" asp-route-fileName="@arquivo">@arquivo</a>
+            </li>
+        }
+    </ul>
+    <a asp-page="CreateNote">Escrever nota</a>
+</div>
+
+<div>
+    @if (Model.ConteudoArquivo != null)
+    {
+        <div>
+            @Model.NomeArquivo <pre>@Model.ConteudoArquivo</pre>
+        </div>
+    }
+</div>
+</body>
+</html>

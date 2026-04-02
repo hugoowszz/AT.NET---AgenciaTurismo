@@ -1,0 +1,31 @@
+﻿@page
+@model AgenciaTurismo.Pages.Clientes.CreateCliente
+
+@{
+    Layout = null;
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <form method="post">
+        <div>
+            <label asp-for="Cliente.Nome">Nome:</label>
+            <input asp-for="Cliente.Nome" required/>
+        </div>
+        <div>
+            <label asp-for="Cliente.Email">Email:</label>
+            <input asp-for="Cliente.Email"/>
+        </div>
+        <button type="submit">Criar cliente</button>
+    </form>
+    <a asp-page="Clientes">Voltar</a>
+</div>
+</body>
+</html>

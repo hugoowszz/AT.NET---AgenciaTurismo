@@ -1,0 +1,40 @@
+﻿@page
+@model AgenciaTurismo.Pages.PacotesTuristicos.PacotesTuristicos
+
+@{
+    Layout = null;
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+</head>
+<body>
+<div>
+    <ul>
+        <li><a asp-page="CreatePacoteTuristico" class="btn btn-primary">Criar pacote</a></li>
+        @foreach (var p in Model.TodosPacotes)
+        {
+            @if (p.DeletedAt == null)
+            {
+                <li>
+                    @if (p.Destinos != null && p.Destinos.Any())
+                    {
+                        @string.Join(", ", p.Destinos.Select(d => d.Nome))
+                    }
+                    else
+                    {
+                        <span>Nenhum destino selecionado</span>
+                    } - @p.CapacidadeMaxima - @p.DataInicio - @p.Preco - @p.Titulo - 
+                    <a asp-page="/PacotesTuristicos/PacoteTuristicoDetails" asp-route-id="@p.Id">Detalhar</a>
+                    <a asp-page="/PacotesTuristicos/PacoteTuristicoExcluir" asp-route-id="@p.Id">Excluir</a>
+                </li>
+            }
+        }
+    </ul>
+</div>
+</body>
+</html>
